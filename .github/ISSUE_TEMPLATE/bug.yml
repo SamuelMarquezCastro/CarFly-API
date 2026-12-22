@@ -1,0 +1,56 @@
+name: "🐞 Bug"
+description: "Een onderdeel van de API werkt niet zoals verwacht."
+title: "[Bug] "
+body:
+  - type: textarea
+    id: wat
+    attributes:
+      label: "Wat gebeurt er?"
+      description: "Beschrijf de fout. Vermeld HTTP-status en response indien van toepassing. Deel geen secrets of persoonsgegevens."
+    validations:
+      required: true
+
+  - type: textarea
+    id: verwacht
+    attributes:
+      label: "Wat had je verwacht?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: stappen
+    attributes:
+      label: "Hoe kan iemand anders dit nadoen?"
+      placeholder: |
+        1. Start de API lokaal.
+        2. Stuur GET /health.
+        3. Bekijk de response.
+    validations:
+      required: true
+
+  - type: textarea
+    id: vermoeden
+    attributes:
+      label: "🕵️ Wat denk je zelf dat de oorzaak is?"
+      description: "Noteer je eigen vermoeden voordat je de AI vraagt."
+    validations:
+      required: true
+
+  - type: textarea
+    id: geprobeerd
+    attributes:
+      label: "Wat heb je al geprobeerd?"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: afspraken
+    attributes:
+      label: "🤝 Afspraken"
+      options:
+        - label: "Dit issue staat op mijn projectbord en ik werk op een eigen issuebranch."
+          required: true
+        - label: "Commits gebeuren pas na controle en toestemming en bevatten Refs #N; bij afronding gebruiken we Fixes #N met mijn eigen reflectie."
+          required: true
+        - label: "De wijzigingen gaan via een pull request naar main, met review door het andere teamlid."
+          required: true

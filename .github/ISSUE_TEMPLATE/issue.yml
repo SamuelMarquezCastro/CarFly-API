@@ -1,0 +1,64 @@
+name: "🧩 Nieuwe taak / feature"
+description: "Plan een kleine backendtaak voordat je begint te bouwen."
+title: "[Taak] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Dit issue is je plan en de basis voor je eerste AI-prompt.
+        Houd de taak klein en stem ze af op de bestaande CarFly-frontend.
+
+  - type: textarea
+    id: user-story
+    attributes:
+      label: "🎯 User story"
+      description: "Gebruik: Als [rol] wil ik [doel], zodat [voordeel]."
+      placeholder: "Als ontwikkelaar wil ik de API lokaal kunnen starten, zodat ik backendfunctionaliteit kan bouwen en controleren."
+    validations:
+      required: true
+
+  - type: textarea
+    id: criteria
+    attributes:
+      label: "✅ Acceptatiecriteria"
+      description: "Maak een checklist met controleerbare resultaten, bijvoorbeeld een HTTP-status en JSON-response."
+      value: |
+        - [ ] 
+        - [ ] 
+        - [ ] 
+    validations:
+      required: true
+
+  - type: textarea
+    id: prompt
+    attributes:
+      label: "🤖 Mijn eerste prompt voor de AI"
+      description: "Noem het issuenummer, het doel, de grenzen van de taak en wat je uitgelegd wilt krijgen."
+      placeholder: "Werk aan issue #N. Maak alleen de afgesproken projectbasis en health-endpoint. Voeg nog geen database of andere endpoints toe. Leg de keuzes uit en maak geen commit."
+    validations:
+      required: true
+
+  - type: textarea
+    id: onzeker
+    attributes:
+      label: "❓ Wat weet ik nog niet?"
+      description: "Noteer je vragen en onzekerheden. Die kunnen later een leerpunt worden."
+      placeholder: "Ik weet nog niet hoe een HTTP-route een JSON-response terugstuurt."
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: afspraken
+    attributes:
+      label: "🤝 Afspraken"
+      options:
+        - label: "Dit issue staat op mijn projectbord. Ik zet het op In progress zodra ik begin."
+          required: true
+        - label: "Ik werk op een eigen branch: githubnaam/issueN."
+          required: true
+        - label: "Commits gebeuren pas na onze controle en toestemming, volgen Conventional Commits en bevatten Refs #N."
+          required: true
+        - label: "Bij afronding schrijf ik zelf mijn reflectie en gebruiken we Fixes #N."
+          required: true
+        - label: "De wijzigingen gaan via een pull request naar main, met review door het andere teamlid."
+          required: true
