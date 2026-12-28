@@ -34,3 +34,31 @@ curl http://localhost:3000/health
 ```
 
 Dit geeft als antwoord `{"status":"ok"}`. Dit project bevat nog geen database.
+
+## Vluchtresultaten
+
+Bewaar een voltooid vluchtresultaat:
+
+```bash
+curl -X POST http://localhost:3000/flights \
+  -H "Content-Type: application/json" \
+  -d '{
+    "destination": {"lat": 51.028, "lng": 4.479},
+    "durationSec": 120,
+    "topSpeedKmh": 180,
+    "distanceM": 2500,
+    "maxAltitudeM": 85,
+    "landingErrorM": 12.5,
+    "score": 7400
+  }'
+```
+
+De response heeft HTTP-status `201` en bevat naast de verzonden gegevens een unieke `id`.
+
+Haal alle opgeslagen resultaten op:
+
+```bash
+curl http://localhost:3000/flights
+```
+
+De gegevens worden alleen in het geheugen van de server bewaard en verdwijnen na een herstart. Er is nog geen database of frontendkoppeling toegevoegd.
