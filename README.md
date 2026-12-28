@@ -27,4 +27,10 @@ Voor een normale start zonder automatische herstart:
 npm start
 ```
 
-Dit project bevat nog geen endpoints of database.
+Controleer of de API bereikbaar is:
+
+```bash
+curl http://localhost:3000/health
+```
+
+Dit geeft als antwoord `{"status":"ok"}`. Dit project bevat nog geen database.
