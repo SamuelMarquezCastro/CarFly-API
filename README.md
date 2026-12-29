@@ -15,6 +15,14 @@ npm install
 
 ## Starten
 
+Configureer eerst de MongoDB-verbinding:
+
+```bash
+cp .env.example .env
+```
+
+Vervang in `.env` de waarde van `MONGODB_URI` indien je MongoDB op een andere host gebruikt. MongoDB wordt gekoppeld aan het databaseprofiel `carfly`.
+
 ```bash
 npm run dev
 ```
@@ -33,7 +41,7 @@ Controleer of de API bereikbaar is:
 curl http://localhost:3000/health
 ```
 
-Dit geeft als antwoord `{"status":"ok"}`. Dit project bevat nog geen database.
+Dit geeft als antwoord `{"status":"ok"}`.
 
 ## Vluchtresultaten
 
@@ -61,4 +69,12 @@ Haal alle opgeslagen resultaten op:
 curl http://localhost:3000/flights
 ```
 
-De gegevens worden alleen in het geheugen van de server bewaard en verdwijnen na een herstart. Er is nog geen database of frontendkoppeling toegevoegd.
+De gegevens worden opgeslagen in de MongoDB-collection `flights` in de database `carfly`. Ze blijven beschikbaar na een herstart van de API.
+
+Controleer de opgeslagen resultaten direct via MongoDB of met de API:
+
+```bash
+curl http://localhost:3000/flights
+```
+
+Een leeg databaseantwoord is `[]`. Na een herstart moet een eerder opgeslagen vlucht nog steeds teruggegeven worden.
