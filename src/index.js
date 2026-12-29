@@ -1,9 +1,19 @@
 import express from "express";
 import { randomUUID } from "node:crypto";
+import "dotenv/config";
+import { MongoClient } from "mongodb";
 
 const app = express();
 const port = process.env.PORT || 3000;
-const flights = [];
+const mongoUri = process.env.MONGODB_URI;
+
+if (!mongoUri) {
+  throw new Error("MONGODB_URI is niet geconfigureerd");
+}
+
+const mongoClient = new MongoClient(mongoUri);
+const database = mongoClient.db("carfly");
+const flights = database.collection("flights");
 
 app.use(express.json());
 
@@ -11,7 +21,7 @@ app.get("/health", (_request, response) => {
   response.status(200).json({ status: "ok" });
 });
 
-app.post("/flights", (request, response) => {
+app.post("/flights", async (request, response, next) => {
   const body = request.body;
   if (!body || typeof body !== "object" || Array.isArray(body)) {
     return response.status(400).json({
@@ -79,12 +89,21 @@ app.post("/flights", (request, response) => {
     score: body.score,
   };
 
-  flights.push(flight);
-  return response.status(201).json(flight);
+  try {
+    await flights.insertOne({ ...flight });
+    return response.status(201).json(flight);
+  } catch (error) {
+    return next(error);
+  }
 });
 
-app.get("/flights", (_request, response) => {
-  response.status(200).json(flights);
+app.get("/flights", async (_request, response, next) => {
+  try {
+    const results = await flights.find({}, { projection: { _id: 0 } }).toArray();
+    return response.status(200).json(results);
+  } catch (error) {
+    return next(error);
+  }
 });
 
 app.use((error, _request, response, _next) => {
@@ -99,6 +118,22 @@ app.use((error, _request, response, _next) => {
   });
 });
 
-app.listen(port, () => {
-  console.log(`CarFly API draait op http://localhost:${port}`);
+async function start() {
+  await mongoClient.connect();
+  app.listen(port, () => {
+    console.log(`CarFly API draait op http://localhost:${port}`);
+  });
+}
+
+async function shutdown() {
+  await mongoClient.close();
+  process.exit(0);
+}
+
+process.on("SIGINT", shutdown);
+process.on("SIGTERM", shutdown);
+
+start().catch((error) => {
+  console.error("Kan geen verbinding maken met MongoDB:", error.message);
+  process.exit(1);
 });
